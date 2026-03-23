@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Favicon Preview</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #111; color: #eee; }
+    input[type="file"] { margin-bottom: 1rem; }
+    .previews { display: flex; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-top: 1rem; }
+    .size { text-align: center; }
+    .size span { display: block; font-size: 0.75rem; color: #888; margin-top: 0.5rem; }
+    img { display: block; image-rendering: pixelated; background: #fff; }
+    #url { width: 400px; padding: 0.4rem; background: #222; color: #eee; border: 1px solid #444; }
+  </style>
+</head>
+<body>
+  <h2>Favicon Preview</h2>
+  <p>File: <input type="file" id="file" accept="image/*"></p>
+  <p>URL: <input type="text" id="url" placeholder="https://example.com/favicon.ico">
+     <button onclick="loadUrl()">Load</button></p>
+  <div class="previews" id="previews"></div>
+
+  <script>
+    const SIZES = [16, 32, 48, 64, 128];
+
+    function render(src) {
+      const container = document.getElementById('previews');
+      container.textContent = '';
+      for (const s of SIZES) {
+        const div = document.createElement('div');
+        div.className = 'size';
+        const img = document.createElement('img');
+        img.src = src;
+        img.width = s;
+        img.height = s;
+        const label = document.createElement('span');
+        label.textContent = s + 'px';
+        div.appendChild(img);
+        div.appendChild(label);
+        container.appendChild(div);
+      }
+    }
+
+    document.getElementById('file').onchange = e => {
+      const file = e.target.files[0];
+      if (file) render(URL.createObjectURL(file));
+    };
+
+    function loadUrl() {
+      const url = document.getElementById('url').value.trim();
+      if (url) render(url);
+    }
+  </script>
+</body>
+</html>
